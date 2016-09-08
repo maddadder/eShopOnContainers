@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Microsoft.eShopOnContainers.Services.Ordering.Domain.SeedWork
 {
-    public class AggregateRoot
+    public class AggregateRoot : Entity
     {
     }
 }
