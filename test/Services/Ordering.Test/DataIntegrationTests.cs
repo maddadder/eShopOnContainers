@@ -1,15 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-
 using Xunit;
 using Microsoft.eShopOnContainers.Services.Ordering.SqlData.UnitOfWork;
 using Microsoft.eShopOnContainers.Services.Ordering.Domain.AggregatesModel;
-using Microsoft.eShopOnContainers.Services.Ordering.Domain.RepositoryContracts;
+using Microsoft.eShopOnContainers.Services.Ordering.Domain.Contracts;
 using Microsoft.eShopOnContainers.Services.Ordering.SqlData.Repositories;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace DataIntegrationTests
 {
@@ -18,15 +14,15 @@ namespace DataIntegrationTests
     public class Tests
     {
         [Fact]
-        public void Add_order_to_data_model()
+        public async void Add_order_to_data_model()
         {
             // All contexts that share the same service provider will share the same database
 
             //Using InMemory DB
             //var options = DbContextUtil.CreateNewContextOptionsForInMemoryDB();
 
-            //Using Sql LocalDB
-            var options = DbContextUtil.CreateNewContextOptionsForSqlDB();
+            //Using Sql Server
+            var options = DbContextUtil.CreateNewContextOptionsForSqlDb();
 
             // Run the test against one instance of the context
             using (var context = new OrderingDbContext(options))
@@ -55,6 +51,7 @@ namespace DataIntegrationTests
                 order1.AddNewOrderItem(Guid.NewGuid(), 5, 3, 0);
 
                 orderRepository.Add(order1);
+                int numChanges = await orderRepository.UnitOfWork.CommitAsync();
 
                 //With no Async Repository
                 //context.Orders.Add(order1);
@@ -69,7 +66,7 @@ namespace DataIntegrationTests
                                         .Include(o => o.ShippingAddress)
                                         .Include(o => o.BillingAddress)
                                         .ToList();
-                                        //Could be using .Load() if you don't want to create a List
+                //Could be using .Load() if you don't want to create a List
 
                 //OTHER SAMPLE
                 //var company = context.Companies
@@ -80,7 +77,8 @@ namespace DataIntegrationTests
                 //Assert when running test with a clean In-Memory DB
                 //Assert.Equal(1, context.Orders.Count());
 
-                Assert.Equal("Redmond", orders.First<Order>().ShippingAddress.City);
+                string cityName = orders.First<Order>().ShippingAddress.City;
+                Assert.Equal("Redmond", cityName);
             }
         }
 
