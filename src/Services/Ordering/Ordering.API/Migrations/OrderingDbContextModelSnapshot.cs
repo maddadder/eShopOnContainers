@@ -86,6 +86,8 @@ namespace Ordering.API.Migrations
 
                     b.Property<Guid>("ProductId");
 
+                    b.Property<string>("ProductName");
+
                     b.Property<int>("Quantity");
 
                     b.Property<decimal>("UnitPrice");
