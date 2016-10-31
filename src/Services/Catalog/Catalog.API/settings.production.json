@@ -1,0 +1,11 @@
+﻿{
+  "ConnectionString": "Server=127.0.0.1;Port=5432;Database=CatalogDB;username=postgres;[REDACTED-kv_secret]",
+  "Logging": {
+    "IncludeScopes": false,
+    "LogLevel": {
+      "Default": "Debug",
+      "System": "Information",
+      "Microsoft": "Information"
+    }
+  }
+}
