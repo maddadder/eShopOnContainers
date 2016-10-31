@@ -10,21 +10,21 @@ namespace Microsoft.eShopOnContainers.WebMVC.ViewComponents
 {
     public class CartList : ViewComponent
     {
-        private readonly ICartService _cartSvc;
+        private readonly IOrderingService _cartSvc;
 
-        public CartList(ICartService cartSvc)
+        public CartList(IOrderingService cartSvc)
         {
             _cartSvc = cartSvc;
         }
 
-        public async Task<IViewComponentResult> InvokeAsync()
+        public async Task<IViewComponentResult> InvokeAsync(ApplicationUser user)
         {
-            var item = await GetItemsAsync();
+            var item = await GetItemsAsync(user);
             return View(item);
         }
-        private Task<Order> GetItemsAsync()
+        private Task<Order> GetItemsAsync(ApplicationUser user)
         {
-            return _cartSvc.GetActiveOrder();
+            return Task.Run(()=> { return _cartSvc.GetActiveOrder(user); });
         }
     }
 }
