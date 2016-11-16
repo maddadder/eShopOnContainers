@@ -10,7 +10,7 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>eShopOnContainers.iOS</RootNamespace>
     <IPhoneResourcePrefix>Resources</IPhoneResourcePrefix>
-    <AssemblyName>eShopOnContainers.iOS</AssemblyName>
+    <AssemblyName>eShopOnContainersiOS</AssemblyName>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
   </PropertyGroup>
