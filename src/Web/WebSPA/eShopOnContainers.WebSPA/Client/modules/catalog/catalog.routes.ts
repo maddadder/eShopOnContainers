@@ -1,9 +1,9 @@
-import { Routes, RouterModule } from '@angular/router';
+//import { Routes, RouterModule } from '@angular/router';
 
-import { CatalogComponent } from './catalog.component';
+//import { CatalogComponent } from './catalog.component';
 
-const routes: Routes = [
-    { path: 'catalog', component: CatalogComponent }
-];
+//const routes: Routes = [
+//    { path: '', component: CatalogComponent }
+//];
 
-export const routing = RouterModule.forChild(routes);
+//export const routing = RouterModule.forChild(routes);
