@@ -5,5 +5,7 @@
         public const string RegisterWebsite = "http://[REDACTED-public_ip]/Account/Register";
 
         public const string CatalogEndpoint = "http://[REDACTED-public_ip]:5101/";
+
+        public const string BasketEndpoint = "http://[REDACTED-public_ip]:5103/";
     }
 }
