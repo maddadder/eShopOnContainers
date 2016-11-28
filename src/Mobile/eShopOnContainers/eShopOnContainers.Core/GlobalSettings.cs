@@ -6,6 +6,8 @@
 
         public const string CatalogEndpoint = "http://[REDACTED-public_ip]:5101/";
 
+        public const string OrdersEndpoint = "http://[REDACTED-public_ip]:5102/";
+
         public const string BasketEndpoint = "http://[REDACTED-public_ip]:5103/";
 
         public const string IdentityEndpoint = "http://[REDACTED-public_ip]:5105/connect/authorize";
