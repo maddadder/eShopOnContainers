@@ -23,5 +23,7 @@ namespace eShopOnContainers.Identity.Models.AccountViewModels
         [Display(Name = "Confirm [REDACTED-kv_secret]")]
         [Compare("[REDACTED-kv_secret]", ErrorMessage = "The [REDACTED-kv_secret] and confirmation [REDACTED-kv_secret] do not match.")]
         public string Confirm[REDACTED-kv_secret] { get; set; }
+
+        public ApplicationUser User { get; set; }
     }
 }
