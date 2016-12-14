@@ -104,10 +104,10 @@ namespace eShopOnContainers.Core.ViewModels
             Brands = await _productsService.GetCatalogBrandAsync();
             Types = await _productsService.GetCatalogTypeAsync();
 
-            var shippingAddress = await _userService.GetAddressAsync();
             var [REDACTED-kv_secret];
+            var userInfo = await _userService.GetUserInfoAsync([REDACTED-kv_secret]);
 
-            var basket = await _basketService.GetBasketAsync(shippingAddress.Id.ToString(), [REDACTED-kv_secret]);
+            var basket = await _basketService.GetBasketAsync(userInfo.UserId, [REDACTED-kv_secret]);
 
             if (basket != null && basket.Items.Any())
             {
