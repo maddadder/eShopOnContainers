@@ -45,10 +45,9 @@ namespace eShopOnContainers.Core.ViewModels
 
                 var order = navigationData as Order;
 
+                // Get order detail info
                 var [REDACTED-kv_secret];
                 Order = await _ordersService.GetOrderAsync(Convert.ToInt32(order.OrderNumber), [REDACTED-kv_secret]);
-
-                // TODO: Change Mock Order Service
 
                 IsBusy = false;
             }
