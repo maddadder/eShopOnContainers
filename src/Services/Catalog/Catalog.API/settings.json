@@ -1,5 +1,5 @@
 ﻿{
-  "ConnectionString": "Server=tcp:127.0.0.1,5433;Initial Catalog=CatalogDB;User Id=sa;[REDACTED-kv_secret]=Pass@word",
+  "ConnectionString": "Server=tcp:127.0.0.1,5433;Initial Catalog=Microsoft.eShopOnContainers.Services.CatalogDb;User Id=sa;[REDACTED-kv_secret]=Pass@word",
   "Logging": {
     "IncludeScopes": false,
     "LogLevel": {
