@@ -82,7 +82,8 @@ namespace eShopOnContainers.Identity.Configuration
                     RedirectUris = new List<string>
                     {
                         $"{clientsUrl["Mvc"]}/signin-oidc",
-                        "http://[REDACTED-public_ip]:5100/signin-oidc"
+                        "http://[REDACTED-public_ip]:5100/signin-oidc", 
+                        "http://localhost:5100"
                     },
                     PostLogoutRedirectUris = new List<string>
                     {
