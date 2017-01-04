@@ -1,0 +1,255 @@
+﻿using eShopOnContainers.Core.Helpers;
+using eShopOnContainers.Core.Models.User;
+using eShopOnContainers.Core.Services.Identity;
+using eShopOnContainers.Core.Services.OpenUrl;
+using eShopOnContainers.Core.Services.User;
+using eShopOnContainers.Core.Validations;
+using eShopOnContainers.Core.ViewModels.Base;
+using eShopOnContainers.ViewModels.Base;
+using IdentityModel.Client;
+using System;
+using System.Diagnostics;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using Xamarin.Forms;
+
+namespace eShopOnContainers.Core.ViewModels
+{
+    public class LoginViewModel : ViewModelBase
+    {
+        private ValidatableObject<string> _userName;
+        private ValidatableObject<string> _[REDACTED-kv_secret];
+        private bool _isMock;
+        private bool _isValid;
+        private bool _isLogin;
+        private string _authUrl;
+
+        private IOpenUrlService _openUrlService;
+        private IIdentityService _identityService;
+        private IUserService _userService;
+
+        public LoginViewModel(
+            IOpenUrlService openUrlService,
+            IIdentityService identityService,
+            IUserService userService)
+        {
+            _openUrlService = openUrlService;
+            _identityService = identityService;
+            _userService = userService;
+
+            _userName = new ValidatableObject<string>();
+            _[REDACTED-kv_secret] = new ValidatableObject<string>();
+
+            IsMock = ViewModelLocator.Instance.UseMockService;
+
+            AddValidations();
+        }
+
+        public ValidatableObject<string> UserName
+        {
+            get
+            {
+                return _userName;
+            }
+            set
+            {
+                _userName = value;
+                RaisePropertyChanged(() => UserName);
+            }
+        }
+
+        public ValidatableObject<string> [REDACTED-kv_secret]
+        {
+            get
+            {
+                return _[REDACTED-kv_secret];
+            }
+            set
+            {
+                _[REDACTED-kv_secret] = value;
+                RaisePropertyChanged(() => [REDACTED-kv_secret]);
+            }
+        }
+
+        public bool IsMock
+        {
+            get
+            {
+                return _isMock;
+            }
+            set
+            {
+                _isMock = value;
+                RaisePropertyChanged(() => IsMock);
+            }
+        }
+
+        public bool IsValid
+        {
+            get
+            {
+                return _isValid;
+            }
+            set
+            {
+                _isValid = value;
+                RaisePropertyChanged(() => IsValid);
+            }
+        }
+
+        public bool IsLogin
+        {
+            get
+            {
+                return _isLogin;
+            }
+            set
+            {
+                _isLogin = value;
+                RaisePropertyChanged(() => IsLogin);
+            }
+        }
+
+        public string LoginUrl
+        {
+            get
+            {
+                return _authUrl;
+            }
+            set
+            {
+                _authUrl = value;
+                RaisePropertyChanged(() => LoginUrl);
+            }
+        }
+
+        public ICommand MockSignInCommand => new Command(MockSignInAsync);
+
+        public ICommand SignInCommand => new Command(async () => await SignInAsync());
+
+        public ICommand RegisterCommand => new Command(Register);
+
+        public ICommand NavigateCommand => new Command<string>(NavigateAsync);
+
+        public override Task InitializeAsync(object navigationData)
+        {
+            if(navigationData is LogoutParameter)
+            {
+                var logoutParameter = (LogoutParameter)navigationData;
+
+                if (logoutParameter.Logout)
+                {
+                    Logout();
+                }
+            }
+
+            return base.InitializeAsync(navigationData);
+        }
+
+        private async void MockSignInAsync()
+        {
+            IsBusy = true;
+            IsValid = true;
+            bool isValid = Validate();
+            bool isAuthenticated = false;
+
+            if (isValid)
+            {
+                try
+                {
+                    await Task.Delay(1000);
+
+                    isAuthenticated = true;
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"[SignIn] Error signing in: {ex}");
+                }
+            }
+            else
+            {
+                IsValid = false;
+            }
+
+            if (isAuthenticated)
+            {
+                await NavigationService.NavigateToAsync<MainViewModel>();
+                await NavigationService.RemoveLastFromBackStackAsync();
+            }
+
+            IsBusy = false;
+        }
+
+        private async Task SignInAsync()
+        {
+            IsBusy = true;
+
+            await Task.Delay(500);
+
+            LoginUrl = _identityService.CreateAuthorizeRequest();
+
+            IsValid = true;
+            IsLogin = true;
+            IsBusy = false;
+        }
+
+        private void Register()
+        {
+            _openUrlService.OpenUrl(GlobalSetting.Instance.RegisterWebsite);
+        }
+
+        private void Logout()
+        {
+            var authIdToken = Settings.AuthIdToken;
+
+            var logoutRequest = _identityService.CreateLogoutRequest(authIdToken);
+
+            if(!string.IsNullOrEmpty(logoutRequest))
+            {
+                // Logout
+                LoginUrl = logoutRequest;
+            }
+        }
+
+        private async void NavigateAsync(string url)
+        {
+            if (url.Equals(GlobalSetting.Instance.LogoutCallback))
+            {
+                Settings.Auth[REDACTED-kv_secret] = string.Empty;
+                Settings.AuthIdToken = string.Empty;
+                IsLogin = false;
+                LoginUrl = _identityService.CreateAuthorizeRequest();
+            }
+            else if (url.Contains(GlobalSetting.Instance.IdentityCallback))
+            {
+                var authResponse = new AuthorizeResponse(url);
+
+                if (!string.IsNullOrWhiteSpace(authResponse.[REDACTED-kv_secret]))
+                {
+                    if (authResponse.[REDACTED-kv_secret] != null)
+                    {
+                        Settings.Auth[REDACTED-kv_secret] = authResponse.[REDACTED-kv_secret];
+                        Settings.AuthIdToken = authResponse.IdentityToken;
+
+                        await NavigationService.NavigateToAsync<MainViewModel>();
+                        await NavigationService.RemoveLastFromBackStackAsync();
+                    }
+                }
+            }
+        }
+
+        private bool Validate()
+        {
+            bool isValidUser = _userName.Validate();
+            bool isValid[REDACTED-kv_secret] = _[REDACTED-kv_secret].Validate();
+
+            return isValidUser && isValid[REDACTED-kv_secret];
+        }
+
+        private void AddValidations()
+        {
+            _userName.Validations.Add(new IsNotNullOrEmptyRule<string> { ValidationMessage = "Username should not be empty" });
+            _[REDACTED-kv_secret].Validations.Add(new IsNotNullOrEmptyRule<string> { ValidationMessage = "[REDACTED-kv_secret] should not be empty" });
+        }
+    }
+}
