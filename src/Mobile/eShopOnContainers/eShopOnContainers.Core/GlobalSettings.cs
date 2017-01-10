@@ -8,7 +8,7 @@
         public GlobalSetting()
         {
             AuthToken = "INSERT AUTHENTICATION TOKEN";
-            BaseEndpoint = "http://10.106.144.28";
+            BaseEndpoint = "http://[REDACTED-public_ip]";
         }
 
         public static GlobalSetting Instance
