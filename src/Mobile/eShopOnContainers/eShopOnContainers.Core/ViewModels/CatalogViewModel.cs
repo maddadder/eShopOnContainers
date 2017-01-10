@@ -104,17 +104,6 @@ namespace eShopOnContainers.Core.ViewModels
             Brands = await _productsService.GetCatalogBrandAsync();
             Types = await _productsService.GetCatalogTypeAsync();
 
-            var [REDACTED-kv_secret];
-            var userInfo = await _userService.GetUserInfoAsync([REDACTED-kv_secret]);
-
-            // Update Basket
-            var basket = await _basketService.GetBasketAsync(userInfo.UserId, [REDACTED-kv_secret]);
-
-            if (basket != null && basket.Items != null && basket.Items.Any())
-            {
-                MessagingCenter.Send(this, MessengerKeys.UpdateBasket, basket.Items);
-            }
-
             IsBusy = false;
         }
 
