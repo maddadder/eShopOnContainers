@@ -4,6 +4,8 @@
     {
         public const string AzureTag = "Azure";
         public const string MockTag = "Mock";
+        public const string DefaultEndpoint = "http://[REDACTED-public_ip]";
+
 
         private string _baseEndpoint;
         private static readonly GlobalSetting _instance = new GlobalSetting();
@@ -11,7 +13,7 @@
         public GlobalSetting()
         {
             AuthToken = "INSERT AUTHENTICATION TOKEN";
-            BaseEndpoint = "http://[REDACTED-public_ip]";
+            BaseEndpoint = DefaultEndpoint;
         }
 
         public static GlobalSetting Instance
