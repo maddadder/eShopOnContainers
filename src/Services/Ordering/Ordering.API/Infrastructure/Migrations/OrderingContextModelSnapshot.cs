@@ -28,13 +28,13 @@ namespace Ordering.API.Migrations
                         .HasAnnotation("SqlServer:HiLoSequenceSchema", "ordering")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.SequenceHiLo);
 
-                    b.Property<string>("FullName")
+                    b.Property<string>("IdentityGuid")
                         .IsRequired()
                         .HasMaxLength(200);
 
                     b.HasKey("Id");
 
-                    b.HasIndex("FullName")
+                    b.HasIndex("IdentityGuid")
                         .IsUnique();
 
                     b.ToTable("buyers","ordering");
