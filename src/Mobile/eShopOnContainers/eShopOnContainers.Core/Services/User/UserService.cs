@@ -16,21 +16,16 @@ namespace eShopOnContainers.Core.Services.User
 
         public async Task<UserInfo> GetUserInfoAsync(string [REDACTED-kv_secret])
         {
-            try
-            {
-                UriBuilder builder = new UriBuilder(GlobalSetting.Instance.UserInfoEndpoint);
 
-                string uri = builder.ToString();
+            UriBuilder builder = new UriBuilder(GlobalSetting.Instance.UserInfoEndpoint);
 
-                var userInfo =
-                    await _requestProvider.GetAsync<UserInfo>(uri, [REDACTED-kv_secret]);
+            string uri = builder.ToString();
 
-                return userInfo;
-            }
-            catch
-            {
-                return new UserInfo();
-            }
+            var userInfo =
+                await _requestProvider.GetAsync<UserInfo>(uri, [REDACTED-kv_secret]);
+
+            return userInfo;
+
         }
     }
 }
