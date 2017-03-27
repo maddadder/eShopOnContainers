@@ -1,11 +1,12 @@
 ﻿namespace Microsoft.eShopOnContainers.Services.Ordering.API.Infrastructure.Filters
 {
     using AspNetCore.Mvc;
+    using global::Ordering.Domain.Exceptions;
     using Microsoft.AspNetCore.Hosting;
     using Microsoft.AspNetCore.Mvc.Filters;
     using Microsoft.eShopOnContainers.Services.Ordering.API.Infrastructure.ActionResults;
     using Microsoft.Extensions.Logging;
-    using System;
+    using System.Net;
 
     public class HttpGlobalExceptionFilter : IExceptionFilter
     {
@@ -24,7 +25,7 @@
                 context.Exception,
                 context.Exception.Message);
 
-            if (context.Exception.GetType() == typeof(ArgumentException)) //TODO:Select a common exception for application like EshopException
+            if (context.Exception.GetType() == typeof(OrderingDomainException)) 
             {
                 var json = new JsonErrorResponse
                 {
@@ -32,6 +33,7 @@
                 };
 
                 context.Result = new BadRequestObjectResult(json);
+                context.HttpContext.Response.StatusCode = (int)HttpStatusCode.BadRequest;
             }
             else
             {
@@ -46,8 +48,9 @@
                 }
 
                 context.Result = new InternalServerErrorObjectResult(json);
+                context.HttpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;                
             }
-            
+            context.ExceptionHandled = true;
         }
 
         private class JsonErrorResponse
