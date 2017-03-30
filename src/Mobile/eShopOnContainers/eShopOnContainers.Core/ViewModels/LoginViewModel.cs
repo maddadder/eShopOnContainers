@@ -2,9 +2,8 @@
 using eShopOnContainers.Core.Models.User;
 using eShopOnContainers.Core.Services.Identity;
 using eShopOnContainers.Core.Services.OpenUrl;
-using eShopOnContainers.Core.Services.User;
 using eShopOnContainers.Core.Validations;
-using eShopOnContainers.ViewModels.Base;
+using eShopOnContainers.Core.ViewModels.Base;
 using IdentityModel.Client;
 using System;
 using System.Diagnostics;
@@ -25,16 +24,13 @@ namespace eShopOnContainers.Core.ViewModels
 
         private IOpenUrlService _openUrlService;
         private IIdentityService _identityService;
-        private IUserService _userService;
 
         public LoginViewModel(
             IOpenUrlService openUrlService,
-            IIdentityService identityService,
-            IUserService userService)
+            IIdentityService identityService)
         {
             _openUrlService = openUrlService;
             _identityService = identityService;
-            _userService = userService;
 
             _userName = new ValidatableObject<string>();
             _[REDACTED-kv_secret] = new ValidatableObject<string>();
@@ -130,6 +126,10 @@ namespace eShopOnContainers.Core.ViewModels
         public ICommand NavigateCommand => new Command<string>(async (url) => await NavigateAsync(url));
 
         public ICommand SettingsCommand => new Command(async () => await SettingsAsync());
+
+		public ICommand ValidateUserNameCommand => new Command(() => ValidateUserName());
+
+		public ICommand Validate[REDACTED-kv_secret]Command => new Command(() => Validate[REDACTED-kv_secret]());
 
         public override Task InitializeAsync(object navigationData)
         {
@@ -253,16 +253,26 @@ namespace eShopOnContainers.Core.ViewModels
 
         private bool Validate()
         {
-            bool isValidUser = _userName.Validate();
-            bool isValid[REDACTED-kv_secret] = _[REDACTED-kv_secret].Validate();
+			bool isValidUser = ValidateUserName();
+            bool isValid[REDACTED-kv_secret] = Validate[REDACTED-kv_secret]();
 
             return isValidUser && isValid[REDACTED-kv_secret];
         }
 
+		private bool ValidateUserName()
+		{
+			return _userName.Validate();
+		}
+
+		private bool Validate[REDACTED-kv_secret]()
+		{
+			return _[REDACTED-kv_secret].Validate();
+		}
+
         private void AddValidations()
         {
-            _userName.Validations.Add(new IsNotNullOrEmptyRule<string> { ValidationMessage = "Username should not be empty" });
-            _[REDACTED-kv_secret].Validations.Add(new IsNotNullOrEmptyRule<string> { ValidationMessage = "[REDACTED-kv_secret] should not be empty" });
+            _userName.Validations.Add(new IsNotNullOrEmptyRule<string> { ValidationMessage = "A username is required." });
+            _[REDACTED-kv_secret].Validations.Add(new IsNotNullOrEmptyRule<string> { ValidationMessage = "A [REDACTED-kv_secret] is required." });
         }
 
         public void InvalidateMock()
