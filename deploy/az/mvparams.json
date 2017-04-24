@@ -1,0 +1,6 @@
+{
+  "newStorageAccountName": { "value": "eshopsrvmvstorage" },
+  "adminUsername": { "value": "eshop" },
+  "admin[REDACTED-kv_secret]": { "value": "Pass@word" },
+  "dnsNameForPublicIP": { "value": "eshop-srv" }
+}
