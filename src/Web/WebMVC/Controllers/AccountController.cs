@@ -24,8 +24,6 @@ namespace Microsoft.eShopOnContainers.WebMVC.Controllers
             var user = User as ClaimsPrincipal;
             var token = await HttpContext.Authentication.GetTokenAsync("[REDACTED-kv_secret]");
 
-            //TODO - Not retrieving [REDACTED-kv_secret] yet
-            //var token = user.FindFirst("[REDACTED-kv_secret]");
             if (token != null)
             {
                 ViewData["[REDACTED-kv_secret]"] = token;
