@@ -207,16 +207,15 @@ namespace eShopOnContainers.Core.ViewModels
         private void Logout()
         {
             var authIdToken = Settings.AuthIdToken;
-
             var logoutRequest = _identityService.CreateLogoutRequest(authIdToken);
 
-            if(!string.IsNullOrEmpty(logoutRequest))
+            if (!string.IsNullOrEmpty(logoutRequest))
             {
                 // Logout
                 LoginUrl = logoutRequest;
             }
 
-            if(Settings.UseMocks)
+            if (Settings.UseMocks)
             {
                 Settings.Auth[REDACTED-kv_secret] = string.Empty;
                 Settings.AuthIdToken = string.Empty;
@@ -244,7 +243,7 @@ namespace eShopOnContainers.Core.ViewModels
 
                     if (!string.IsNullOrWhiteSpace([REDACTED-kv_secret]))
                     {
-                        Settings.Auth[REDACTED-kv_secret] = authResponse.[REDACTED-kv_secret];
+                        Settings.Auth[REDACTED-kv_secret] = [REDACTED-kv_secret];
                         Settings.AuthIdToken = authResponse.IdentityToken;
 
                         await NavigationService.NavigateToAsync<MainViewModel>();
