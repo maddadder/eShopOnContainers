@@ -77,7 +77,8 @@ namespace Identity.API.Configuration
                         "locations"
                     },
                     //Allow requesting refresh tokens for long lived API access
-                    AllowOfflineAccess = true                    
+                    AllowOfflineAccess = true,
+                    Allow[REDACTED-kv_secret]sViaBrowser = true
                 },
                 new Client
                 {

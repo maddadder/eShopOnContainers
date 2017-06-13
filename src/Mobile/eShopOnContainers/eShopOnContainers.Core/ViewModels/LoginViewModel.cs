@@ -215,8 +215,10 @@ namespace eShopOnContainers.Core.ViewModels
             if(Settings.UseMocks)
             {
                 Settings.Auth[REDACTED-kv_secret] = string.Empty;
-                Settings.AuthIdToken = string.Empty;
+                Settings.AuthIdToken = string.Empty;     
             }
+
+            Settings.UseFakeLocation = false;
         }
 
         private async Task NavigateAsync(string url)
