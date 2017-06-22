@@ -125,7 +125,7 @@ namespace Microsoft.eShopOnContainers.WebMVC.Services
         async Task<string> GetUserTokenAsync()
         {
             var context = _httpContextAccesor.HttpContext;
-            return await context.Authentication.GetTokenAsync("[REDACTED-kv_secret]");
+            return await context.GetTokenAsync("[REDACTED-kv_secret]");
         }
     }
 }
