@@ -133,6 +133,7 @@ namespace eShopOnContainers.Core.ViewModels
                 var [REDACTED-kv_secret];
 
                 var basket = _orderService.MapOrderToBasket(Order);
+                basket.RequestId = Guid.NewGuid();
 
                 // Create basket checkout
                 await _basketService.CheckoutAsync(basket, [REDACTED-kv_secret]);
