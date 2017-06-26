@@ -36,7 +36,7 @@
             IsBusy = true;
 
             // Get campaigns by user
-            Campaigns = await _campaignService.GetAllCampaignsAsync(Settings.UserId, Settings.Auth[REDACTED-kv_secret]);
+            Campaigns = await _campaignService.GetAllCampaignsAsync(Settings.Auth[REDACTED-kv_secret]);
 
             IsBusy = false;
         }
