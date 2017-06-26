@@ -132,8 +132,10 @@ namespace eShopOnContainers.Core.ViewModels
             {
                 var [REDACTED-kv_secret];
 
-                // Create new order
-                await _orderService.CreateOrderAsync(Order, [REDACTED-kv_secret]);
+                var basket = _orderService.MapOrderToBasket(Order);
+
+                // Create basket checkout
+                await _basketService.CheckoutAsync(basket, [REDACTED-kv_secret]);
 
                 // Clean Basket
                 await _basketService.ClearBasketAsync(_shippingAddress.Id.ToString(), [REDACTED-kv_secret]);
