@@ -3,14 +3,18 @@ using eShopOnContainers.Core.Models.Orders;
 using eShopOnContainers.Core.ViewModels.Base;
 using eShopOnContainers.Core.Services.Order;
 using System;
+using System.Windows.Input;
 using eShopOnContainers.Core.Helpers;
+using Xamarin.Forms;
 
 namespace eShopOnContainers.Core.ViewModels
 {
     public class OrderDetailViewModel : ViewModelBase
     {
-        private IOrderService _ordersService;
+        private readonly IOrderService _ordersService;
 		private Order _order;
+        private bool _isSubmittedOrder;
+        private string _orderStatusText;
 
         public OrderDetailViewModel(IOrderService ordersService)
         {
@@ -19,13 +23,36 @@ namespace eShopOnContainers.Core.ViewModels
 
         public Order Order
         {
-            get { return _order; }
+            get => _order;
             set
             {
                 _order = value;
                 RaisePropertyChanged(() => Order);
             }
         }
+
+        public bool IsSubmittedOrder
+        {
+            get => _isSubmittedOrder;
+            set
+            {
+                _isSubmittedOrder = value;
+                RaisePropertyChanged(() => IsSubmittedOrder);
+            }
+        }
+
+        public string OrderStatusText
+        {
+            get => _orderStatusText;
+            set
+            {
+                _orderStatusText = value;
+                RaisePropertyChanged(() => OrderStatusText);
+            }
+        }
+
+
+        public ICommand ToggleCancelOrderCommand => new Command(async () => await ToggleCancelOrderAsync());
 
         public override async Task InitializeAsync(object navigationData)
         {
@@ -37,10 +64,31 @@ namespace eShopOnContainers.Core.ViewModels
 
                 // Get order detail info
                 var [REDACTED-kv_secret];
-                Order = await _ordersService.GetOrderAsync(Convert.ToInt32(order.OrderNumber), [REDACTED-kv_secret]);
+                Order = await _ordersService.GetOrderAsync(order.OrderNumber, [REDACTED-kv_secret]);
+                IsSubmittedOrder = Order.OrderStatus == OrderStatus.Submitted;
+                OrderStatusText = Order.OrderStatus.ToString().ToUpper();
 
                 IsBusy = false;
             }
+        }
+
+        private async Task ToggleCancelOrderAsync()
+        {
+            var [REDACTED-kv_secret];
+
+            var result = await _ordersService.CancelOrderAsync(_order.OrderNumber, [REDACTED-kv_secret]);
+
+            if (result)
+            {
+                OrderStatusText = OrderStatus.Cancelled.ToString().ToUpper();  
+            }
+            else
+            {
+                Order = await _ordersService.GetOrderAsync(Order.OrderNumber, [REDACTED-kv_secret]);
+                OrderStatusText = Order.OrderStatus.ToString().ToUpper();
+            }
+
+            IsSubmittedOrder = false;
         }
     }
 }
