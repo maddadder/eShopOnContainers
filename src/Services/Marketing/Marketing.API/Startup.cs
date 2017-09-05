@@ -106,6 +106,15 @@
                         HostName = Configuration["EventBusConnection"]
                     };
 
+                    if (!string.IsNullOrEmpty(Configuration["EventBusUserName"]))
+                    {
+                        factory.UserName = Configuration["EventBusUserName"];
+                    }
+
+                    if (!string.IsNullOrEmpty(Configuration["EventBus[REDACTED-kv_secret]"]))
+                    {
+                        factory.[REDACTED-kv_secret]["EventBus[REDACTED-kv_secret]"];
+                    }
                     return new DefaultRabbitMQPersistentConnection(factory, logger);
                 });
             }            
