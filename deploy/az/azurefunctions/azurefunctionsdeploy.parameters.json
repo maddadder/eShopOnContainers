@@ -1,5 +1,9 @@
 {
     "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
-    "contentVersion": "[REDACTED-public_ip]",
-      "parameters": {}	
+    "contentVersion": "[REDACTED-public_ip]",	
+      "parameters": {
+        "SitesEshopfunctionsName": {
+            "value": "eshopfunctionsapp"
+        }
+    }
 }
