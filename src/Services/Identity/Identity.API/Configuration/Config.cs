@@ -97,6 +97,7 @@ namespace Identity.API.Configuration
                     Allow[REDACTED-kv_secret]sViaBrowser = false,
                     RequireConsent = false,
                     AllowOfflineAccess = true,
+                    AlwaysIncludeUserClaimsInIdToken = true,
                     RedirectUris = new List<string>
                     {
                         $"{clientsUrl["Mvc"]}/signin-oidc"
