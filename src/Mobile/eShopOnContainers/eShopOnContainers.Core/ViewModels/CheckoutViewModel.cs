@@ -122,6 +122,16 @@ namespace eShopOnContainers.Core.ViewModels
                     Total = CalculateTotal(CreateOrderItems(orderItems))
                 };
 
+                if (Settings.UseMocks)
+                {
+                    // Get number of orders
+                    var orders = await _orderService.GetOrdersAsync([REDACTED-kv_secret]);
+
+                    // Create the OrderNumber
+                    Order.OrderNumber = orders.Count + 1;
+                    RaisePropertyChanged(() => Order);
+                }
+
                 IsBusy = false;
             }
         }
@@ -137,6 +147,11 @@ namespace eShopOnContainers.Core.ViewModels
 
                 // Create basket checkout
                 await _basketService.CheckoutAsync(basket, [REDACTED-kv_secret]);
+
+                if (Settings.UseMocks)
+                {
+                    await _orderService.CreateOrderAsync(Order, [REDACTED-kv_secret]);
+                }
 
                 // Clean Basket
                 await _basketService.ClearBasketAsync(_shippingAddress.Id.ToString(), [REDACTED-kv_secret]);
