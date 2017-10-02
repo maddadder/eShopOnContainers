@@ -34,9 +34,11 @@
       <EnvironmentVariable Name="EventBusUserName" Value="admin"/>
       <EnvironmentVariable Name="EventBus[REDACTED-kv_secret]" Value="[REDACTED-kv_secret]"/>
       <EnvironmentVariable Name="PATH_BASE" Value="/eShopOnServiceFabric/MarketingApi"/>
+      <EnvironmentVariable Name="MongoConnectionString" Value="[REDACTED-connstring]://://[REDACTED-connstring]://.eshoponservicefabric"/>
+      <EnvironmentVariable Name="MongoDatabase" Value="MarketingDb"/>
     </EnvironmentVariables>
   </CodePackage>
-
+  
   <!-- Config package is the contents of the Config directoy under PackageRoot that contains an 
        independently-updateable and versioned set of custom configuration settings for your service. -->
   <ConfigPackage Name="Config" Version="1.0.0" />
