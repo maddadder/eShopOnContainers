@@ -15,7 +15,7 @@
             "value": "eshop"
         },
         "admin[REDACTED-kv_secret]": {
-            "value": "your_[REDACTED-kv_secret]"
+            "value": "Your_complex_Pass@word1"
         },
         "nicName": {
             "value": "NIC-eshopsfwin"
