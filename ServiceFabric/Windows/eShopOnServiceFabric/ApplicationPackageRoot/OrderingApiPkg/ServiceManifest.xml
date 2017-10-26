@@ -34,6 +34,7 @@
       <EnvironmentVariable Name="EventBus[REDACTED-kv_secret]" Value="[REDACTED-kv_secret]"/>
       <EnvironmentVariable Name="ApplicationInsights:InstrumentationKey" Value=""/>
       <EnvironmentVariable Name="OrchestratorType" Value="SF"/>
+      <EnvironmentVariable Name="UseLoadTest" Value="False"/>
     </EnvironmentVariables>
   </CodePackage>
 
