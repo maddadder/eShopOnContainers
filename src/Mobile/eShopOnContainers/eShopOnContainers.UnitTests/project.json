@@ -1,6 +1,6 @@
 ﻿{
   "dependencies": {
-    "Xamarin.Forms": "[REDACTED-public_ip]",
+    "Xamarin.Forms": "2.5.0.91635",
     "xunit": "2.2.0",
     "xunit.runner.console": "2.2.0"
   },

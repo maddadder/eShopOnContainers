@@ -1,11 +1,11 @@
 ﻿{
   "dependencies": {
     "Microsoft.NETCore.UniversalWindowsPlatform": "5.3.3",
-    "Xamarin.Forms": "[REDACTED-public_ip]",
+    "Xamarin.Forms": "2.5.0.91635",
     "xunit.runner.devices": "2.1.0"
   },
   "frameworks": {
-    "uap10.0": {}
+    "uap10.0.10586": {}
   },
   "runtimes": {
     "win10-arm": {},
