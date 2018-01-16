@@ -2,7 +2,7 @@
 using System.Windows.Input;
 using Xamarin.Forms;
 using eShopOnContainers.Core.ViewModels.Base;
-using eShopOnContainers.Core.Helpers;
+using eShopOnContainers.Core.Services.Settings;
 using eShopOnContainers.Core.Models.Marketing;
 using eShopOnContainers.Core.Services.Marketing;
 
@@ -10,12 +10,17 @@ namespace eShopOnContainers.Core.ViewModels
 {
     public class CampaignDetailsViewModel : ViewModelBase
     {
-        private CampaignItem _campaign;
-        private bool _isDetailsSite;
+        private readonly ISettingsService _settingsService;
         private readonly ICampaignService _campaignService;
 
-        public CampaignDetailsViewModel(ICampaignService campaignService)
+        private CampaignItem _campaign;
+        private bool _isDetailsSite;
+
+        public ICommand EnableDetailsSiteCommand => new Command(EnableDetailsSite);
+
+        public CampaignDetailsViewModel(ISettingsService settingsService, ICampaignService campaignService)
         {
+            _settingsService = settingsService;
             _campaignService = campaignService;
         }
 
@@ -44,15 +49,11 @@ namespace eShopOnContainers.Core.ViewModels
             if (navigationData is int)
             {
                 IsBusy = true;
-
                 // Get campaign by id
-                Campaign = await _campaignService.GetCampaignByIdAsync((int)navigationData, Settings.Auth[REDACTED-kv_secret]);
-
+                Campaign = await _campaignService.GetCampaignByIdAsync((int)navigationData, _settingsService.Auth[REDACTED-kv_secret]);
                 IsBusy = false;
             }
         }
-
-        public ICommand EnableDetailsSiteCommand => new Command(EnableDetailsSite);
 
         private void EnableDetailsSite()
         {

@@ -1,5 +1,4 @@
 ﻿using eShopOnContainers.Core.Extensions;
-using eShopOnContainers.Core.Helpers;
 using eShopOnContainers.Core.Models.Orders;
 using eShopOnContainers.Core.Models.User;
 using eShopOnContainers.Core.Services.Order;
@@ -8,17 +7,19 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Xamarin.Forms;
+using eShopOnContainers.Core.Services.Settings;
 
 namespace eShopOnContainers.Core.ViewModels
 {
     public class ProfileViewModel : ViewModelBase
     {
+        private readonly ISettingsService _settingsService;
+        private readonly IOrderService _orderService;
         private ObservableCollection<Order> _orders;
 
-        private IOrderService _orderService;
-
-        public ProfileViewModel(IOrderService orderService)
+        public ProfileViewModel(ISettingsService settingsService, IOrderService orderService)
         {
+            _settingsService = settingsService;
             _orderService = orderService;
         }
 
