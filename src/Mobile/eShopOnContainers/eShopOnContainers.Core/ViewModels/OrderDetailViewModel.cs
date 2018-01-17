@@ -1,23 +1,25 @@
-﻿using System.Threading.Tasks;
-using eShopOnContainers.Core.Models.Orders;
-using eShopOnContainers.Core.ViewModels.Base;
+﻿using eShopOnContainers.Core.Models.Orders;
 using eShopOnContainers.Core.Services.Order;
-using System;
+using eShopOnContainers.Core.Services.Settings;
+using eShopOnContainers.Core.ViewModels.Base;
+using System.Threading.Tasks;
 using System.Windows.Input;
-using eShopOnContainers.Core.Helpers;
 using Xamarin.Forms;
 
 namespace eShopOnContainers.Core.ViewModels
 {
     public class OrderDetailViewModel : ViewModelBase
     {
+        private readonly ISettingsService _settingsService;
         private readonly IOrderService _ordersService;
-		private Order _order;
+
+        private Order _order;
         private bool _isSubmittedOrder;
         private string _orderStatusText;
 
-        public OrderDetailViewModel(IOrderService ordersService)
+        public OrderDetailViewModel(ISettingsService settingsService, IOrderService ordersService)
         {
+            _settingsService = settingsService;
             _ordersService = ordersService;
         }
 
@@ -80,7 +82,7 @@ namespace eShopOnContainers.Core.ViewModels
 
             if (result)
             {
-                OrderStatusText = OrderStatus.Cancelled.ToString().ToUpper();  
+                OrderStatusText = OrderStatus.Cancelled.ToString().ToUpper();
             }
             else
             {

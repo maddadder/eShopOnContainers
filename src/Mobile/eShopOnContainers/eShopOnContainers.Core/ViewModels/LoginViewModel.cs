@@ -1,7 +1,7 @@
-﻿using eShopOnContainers.Core.Helpers;
-using eShopOnContainers.Core.Models.User;
+﻿using eShopOnContainers.Core.Models.User;
 using eShopOnContainers.Core.Services.Identity;
 using eShopOnContainers.Core.Services.OpenUrl;
+using eShopOnContainers.Core.Services.Settings;
 using eShopOnContainers.Core.Validations;
 using eShopOnContainers.Core.ViewModels.Base;
 using IdentityModel.Client;
@@ -22,13 +22,16 @@ namespace eShopOnContainers.Core.ViewModels
         private bool _isLogin;
         private string _authUrl;
 
+        private ISettingsService _settingsService;
         private IOpenUrlService _openUrlService;
         private IIdentityService _identityService;
 
         public LoginViewModel(
+            ISettingsService settingsService,
             IOpenUrlService openUrlService,
             IIdentityService identityService)
         {
+            _settingsService = settingsService;
             _openUrlService = openUrlService;
             _identityService = identityService;
 
@@ -127,13 +130,13 @@ namespace eShopOnContainers.Core.ViewModels
 
         public ICommand SettingsCommand => new Command(async () => await SettingsAsync());
 
-		public ICommand ValidateUserNameCommand => new Command(() => ValidateUserName());
+        public ICommand ValidateUserNameCommand => new Command(() => ValidateUserName());
 
-		public ICommand Validate[REDACTED-kv_secret]Command => new Command(() => Validate[REDACTED-kv_secret]());
+        public ICommand Validate[REDACTED-kv_secret]Command => new Command(() => Validate[REDACTED-kv_secret]());
 
         public override Task InitializeAsync(object navigationData)
         {
-            if(navigationData is LogoutParameter)
+            if (navigationData is LogoutParameter)
             {
                 var logoutParameter = (LogoutParameter)navigationData;
 
@@ -173,7 +176,7 @@ namespace eShopOnContainers.Core.ViewModels
 
             if (isAuthenticated)
             {
-                Settings.Auth[REDACTED-kv_secret] = GlobalSetting.Instance.AuthToken;
+                _settingsService.Auth[REDACTED-kv_secret] = GlobalSetting.Instance.AuthToken;
 
                 await NavigationService.NavigateToAsync<MainViewModel>();
                 await NavigationService.RemoveLastFromBackStackAsync();
@@ -202,7 +205,7 @@ namespace eShopOnContainers.Core.ViewModels
 
         private void Logout()
         {
-            var authIdToken = Settings.AuthIdToken;
+            var authIdToken = _settingsService.AuthIdToken;
             var logoutRequest = _identityService.CreateLogoutRequest(authIdToken);
 
             if (!string.IsNullOrEmpty(logoutRequest))
@@ -211,13 +214,13 @@ namespace eShopOnContainers.Core.ViewModels
                 LoginUrl = logoutRequest;
             }
 
-            if (Settings.UseMocks)
+            if (_settingsService.UseMocks)
             {
-                Settings.Auth[REDACTED-kv_secret] = string.Empty;
-                Settings.AuthIdToken = string.Empty; 
+                _settingsService.Auth[REDACTED-kv_secret] = string.Empty;
+                _settingsService.AuthIdToken = string.Empty;
             }
 
-            Settings.UseFakeLocation = false;
+            _settingsService.UseFakeLocation = false;
         }
 
         private async Task NavigateAsync(string url)
@@ -226,8 +229,8 @@ namespace eShopOnContainers.Core.ViewModels
 
             if (unescapedUrl.Equals(GlobalSetting.Instance.LogoutCallback))
             {
-                Settings.Auth[REDACTED-kv_secret] = string.Empty;
-                Settings.AuthIdToken = string.Empty;
+                _settingsService.Auth[REDACTED-kv_secret] = string.Empty;
+                _settingsService.AuthIdToken = string.Empty;
                 IsLogin = false;
                 LoginUrl = _identityService.CreateAuthorizationRequest();
             }
@@ -241,8 +244,8 @@ namespace eShopOnContainers.Core.ViewModels
 
                     if (!string.IsNullOrWhiteSpace([REDACTED-kv_secret]))
                     {
-                        Settings.Auth[REDACTED-kv_secret] = [REDACTED-kv_secret];
-                        Settings.AuthIdToken = authResponse.IdentityToken;
+                        _settingsService.Auth[REDACTED-kv_secret] = [REDACTED-kv_secret];
+                        _settingsService.AuthIdToken = authResponse.IdentityToken;
                         await NavigationService.NavigateToAsync<MainViewModel>();
                         await NavigationService.RemoveLastFromBackStackAsync();
                     }
@@ -257,21 +260,21 @@ namespace eShopOnContainers.Core.ViewModels
 
         private bool Validate()
         {
-			bool isValidUser = ValidateUserName();
+            bool isValidUser = ValidateUserName();
             bool isValid[REDACTED-kv_secret] = Validate[REDACTED-kv_secret]();
 
             return isValidUser && isValid[REDACTED-kv_secret];
         }
 
-		private bool ValidateUserName()
-		{
-			return _userName.Validate();
-		}
+        private bool ValidateUserName()
+        {
+            return _userName.Validate();
+        }
 
-		private bool Validate[REDACTED-kv_secret]()
-		{
-			return _[REDACTED-kv_secret].Validate();
-		}
+        private bool Validate[REDACTED-kv_secret]()
+        {
+            return _[REDACTED-kv_secret].Validate();
+        }
 
         private void AddValidations()
         {
@@ -281,7 +284,7 @@ namespace eShopOnContainers.Core.ViewModels
 
         public void InvalidateMock()
         {
-            IsMock = Settings.UseMocks;
+            IsMock = _settingsService.UseMocks;
         }
     }
 }
