@@ -1,4 +1,4 @@
-version: '3.4'
+version: '3.3'
 
 # ONLY NEEDED WHEN RUNNING WINDOWS CONTAINERS
 #
@@ -37,7 +37,12 @@ services:
       - EventBusUserName=admin
       - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
 
-  marketing.api:
+  ordering.api:
+    environment:
+      - EventBusUserName=admin
+      - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
+  
+  ordering.backgroundtasks:
     environment:
       - EventBusUserName=admin
       - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
