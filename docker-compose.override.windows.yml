@@ -56,3 +56,8 @@ services:
     environment:
       - EventBusUserName=admin
       - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
+
+  ordering.signalrhub:
+  environment:
+      - EventBusUserName=admin
+      - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
