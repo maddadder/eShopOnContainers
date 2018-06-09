@@ -2268,8 +2268,26 @@ namespace eShopOnContainers.TestRunner.Droid
 			// aapt resource value: 0x7f020053
 			public const int avd_hide_[REDACTED-kv_secret] = 2130837587;
 			
+			// aapt resource value: 0x7f020112
+			public const int avd_hide_[REDACTED-kv_secret]_1 = 2130837778;
+			
+			// aapt resource value: 0x7f020113
+			public const int avd_hide_[REDACTED-kv_secret]_2 = 2130837779;
+			
+			// aapt resource value: 0x7f020114
+			public const int avd_hide_[REDACTED-kv_secret]_3 = 2130837780;
+			
 			// aapt resource value: 0x7f020054
 			public const int avd_show_[REDACTED-kv_secret] = 2130837588;
+			
+			// aapt resource value: 0x7f020115
+			public const int avd_show_[REDACTED-kv_secret]_1 = 2130837781;
+			
+			// aapt resource value: 0x7f020116
+			public const int avd_show_[REDACTED-kv_secret]_2 = 2130837782;
+			
+			// aapt resource value: 0x7f020117
+			public const int avd_show_[REDACTED-kv_secret]_3 = 2130837783;
 			
 			// aapt resource value: 0x7f020055
 			public const int design_bottom_navigation_item_background = 2130837589;
