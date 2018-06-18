@@ -37,11 +37,6 @@ services:
       - EventBusUserName=admin
       - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
 
-  ordering.api:
-    environment:
-      - EventBusUserName=admin
-      - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
-  
   ordering.backgroundtasks:
     environment:
       - EventBusUserName=admin
@@ -58,6 +53,6 @@ services:
       - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
 
   ordering.signalrhub:
-  environment:
+    environment:
       - EventBusUserName=admin
       - EventBus[REDACTED-kv_secret]=[REDACTED-kv_secret]
