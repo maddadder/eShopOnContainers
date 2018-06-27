@@ -1,14 +1,13 @@
 ﻿using FunctionalTests.Middleware;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.eShopOnContainers.Services.Basket.API;
 using Microsoft.Extensions.Configuration;
 
 namespace FunctionalTests.Services.Basket
 {
-    public class BasketTestsStartup : Startup
+    class BasketTestsStartup : Startup
     {
-        public BasketTestsStartup(IConfiguration configuration) : base(configuration)
+        public BasketTestsStartup(IConfiguration env) : base(env)
         {
         }
 
@@ -22,6 +21,6 @@ namespace FunctionalTests.Services.Basket
             {
                 base.ConfigureAuth(app);
             }
-        }        
+        }
     }
 }

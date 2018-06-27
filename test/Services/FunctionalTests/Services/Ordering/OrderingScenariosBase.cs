@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore;
-using Microsoft.AspNetCore.Hosting;
+﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.eShopOnContainers.BuildingBlocks.IntegrationEventLogEF;
 using Microsoft.eShopOnContainers.Services.Ordering.API;
@@ -10,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using System.IO;
+using System.Reflection;
 
 namespace FunctionalTests.Services.Ordering
 {
@@ -17,15 +17,18 @@ namespace FunctionalTests.Services.Ordering
     {
         public TestServer CreateServer()
         {
-            var webHostBuilder = WebHost.CreateDefaultBuilder();
-            webHostBuilder.UseContentRoot(Directory.GetCurrentDirectory() + "\\Services\\Ordering");
-            webHostBuilder.UseStartup<OrderingTestsStartup>();
-            webHostBuilder.ConfigureAppConfiguration((builderContext, config) =>
-             {
-                 config.AddJsonFile("settings.json");
-             });
+            var path = Assembly.GetAssembly(typeof(OrderingScenariosBase))
+              .Location;
 
-            var testServer = new TestServer(webHostBuilder);
+            var hostBuilder = new WebHostBuilder()
+                .UseContentRoot(Path.GetDirectoryName(path))
+                .ConfigureAppConfiguration(cb =>
+                {
+                    cb.AddJsonFile("Services/Ordering/appsettings.json", optional: false)
+                    .AddEnvironmentVariables();
+                }).UseStartup<OrderingTestsStartup>();
+
+            var testServer = new TestServer(hostBuilder);
 
             testServer.Host
                 .MigrateDbContext<OrderingContext>((context, services) =>

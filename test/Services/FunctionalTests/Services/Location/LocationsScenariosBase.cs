@@ -6,16 +6,26 @@
     using Microsoft.Extensions.Configuration;
     using System;
     using System.IO;
+    using System.Reflection;
 
     public class LocationsScenariosBase
     {
         public TestServer CreateServer()
         {
-            var webHostBuilder = WebHost.CreateDefaultBuilder();
-            webHostBuilder.UseContentRoot(Directory.GetCurrentDirectory() + "\\Services\\Location");
-            webHostBuilder.UseStartup<LocationsTestsStartup>();
-           
-            return new TestServer(webHostBuilder);
+            var path = Assembly.GetAssembly(typeof(LocationsScenariosBase))
+                .Location;
+
+            var hostBuilder = new WebHostBuilder()
+                .UseContentRoot(Path.GetDirectoryName(path))
+                .ConfigureAppConfiguration(cb =>
+                {
+                    cb.AddJsonFile("Services/Locations/appsettings.json", optional: false)
+                    .AddEnvironmentVariables();
+                }).UseStartup<LocationsTestsStartup>();
+
+            var testServer = new TestServer(hostBuilder);
+
+            return testServer;
         }
 
         public static class Get
