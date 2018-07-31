@@ -4,19 +4,24 @@ build:
   context: ..\..\..\..
   dockerfile: Dockerfile
 install:
-  chart: charts/catalogapi
+  chart: ../../../../k8s/helm/catalog-api
   values:
   - values.dev.yaml?
   - secrets.dev.yaml?
+  - inf.yaml
+  - app.yaml
   set:
     image:
       tag: $(tag)
       pullPolicy: Never
+    inf:
+      k8s:
+        dns: "$(spacePrefix)basketapi$(hostSuffix)"
     disableProbes: true
     ingress:
       hosts:
       # This expands to [space.s.]catalogapi.<guid>.<region>.aksapp.io
-      - $(spacePrefix)catalogapi$(hostSuffix)
+      - $(spacePrefix)basketapi$(hostSuffix)
 configurations:
   develop:
     build:
