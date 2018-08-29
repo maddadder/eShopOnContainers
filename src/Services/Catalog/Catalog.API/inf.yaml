@@ -10,6 +10,7 @@ inf:
       pid: Developer
     catalog:                # inf.sql.catalog: settings for the catalog-api sql (user, pwd, db) 
       db: CatalogDb         # Catalog API SQL db name
+  redis:
     keystore:
       svc: keystore-data    # Name of k8s svc for keystore-data redis
       constr: keystore-data # Connection string to Redis used as a Keystore (by Identity API)
