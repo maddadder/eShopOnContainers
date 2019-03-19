@@ -18,7 +18,7 @@ steps:
 - task: DockerCompose@0
   displayName: Compose push catalog
   inputs:
-    dockerComposeCommand: 'build catalog.api'
+    dockerComposeCommand: 'push catalog.api'
     containerregistrytype: Container Registry
     dockerRegistryEndpoint: $(registryEndpoint)
     dockerComposeFile: docker-compose.yml
