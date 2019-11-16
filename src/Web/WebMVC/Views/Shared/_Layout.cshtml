@@ -102,7 +102,6 @@
         function stablishConnection(cb) {
             let connection = new signalR.HubConnectionBuilder()
                 .withUrl('@settings.Value.SignalrHubUrl/hub/notificationhub', {
-                    transport: signalR.HttpTransportType.LongPolling,
                     [REDACTED-kv_secret]Factory: () => {
                         return "Authorization", getToken();
                     }
