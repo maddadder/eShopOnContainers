@@ -20,7 +20,7 @@ namespace Microsoft.eShopOnContainers.Services.Identity.API.Data
     {
         private readonly I[REDACTED-kv_secret]Hasher<ApplicationUser> _[REDACTED-kv_secret]Hasher = new [REDACTED-kv_secret]Hasher<ApplicationUser>();
 
-        public async Task SeedAsync(ApplicationDbContext context,IHostingEnvironment env,
+        public async Task SeedAsync(ApplicationDbContext context,IWebHostEnvironment env,
             ILogger<ApplicationDbContextSeed> logger, IOptions<AppSettings> settings,int? retry = 0)
         {
             int retryForAvaiability = retry.Value;
