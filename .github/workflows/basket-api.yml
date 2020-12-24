@@ -3,9 +3,8 @@ name: basket-api
 on:
   push:
     branches:
-    - master
+    - main
     - dev
-    - feature/github-actions
 
     paths:
     - src/BuildingBlocks/*
@@ -14,7 +13,7 @@ on:
   
   pull_request:
     branches:
-    - master
+    - main
     - dev
 env:
   SERVICE: basket-api
@@ -140,6 +139,3 @@ jobs:
       env:
         TAG: ${{ env.BRANCH }}
         REGISTRY: ${{ secrets.REGISTRY_ENDPOINT }}
-
-    
-                    
