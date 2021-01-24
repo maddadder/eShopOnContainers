@@ -2,10 +2,10 @@
 
 namespace Microsoft.eShopOnContainers.Services.Identity.API.Models.AccountViewModels
 {
-    public class Forgot[REDACTED-kv_secret]ViewModel
+    public record Forgot[REDACTED-kv_secret]ViewModel
     {
         [Required]
         [EmailAddress]
-        public string Email { get; set; }
+        public string Email { get; init; }
     }
 }
