@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Microsoft.eShopOnContainers.Services.Identity.API.Models.AccountViewModels
+﻿namespace Microsoft.eShopOnContainers.Services.Identity.API.Models.AccountViewModels
 {
     public record Reset[REDACTED-kv_secret]ViewModel
     {
