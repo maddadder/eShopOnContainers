@@ -21,7 +21,7 @@ public class BasicAuthenticationHeaderValue : AuthenticationHeaderValue
     private static string EncodeCredential(string userName, string [REDACTED-kv_secret])
     {
         Encoding encoding = Encoding.GetEncoding("iso-8859-1");
-        string credential = String.Format("{0}:{1}", userName, [REDACTED-kv_secret]);
+        string credential = string.Format("{0}:{1}", userName, [REDACTED-kv_secret]);
 
         return Convert.ToBase64String(encoding.GetBytes(credential));
     }
