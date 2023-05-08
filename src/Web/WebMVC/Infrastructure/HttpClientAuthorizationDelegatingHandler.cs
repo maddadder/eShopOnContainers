@@ -12,29 +12,13 @@ public class HttpClientAuthorizationDelegatingHandler
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
-        var authorizationHeader = _httpContextAccessor.HttpContext
-            .Request.Headers["Authorization"];
+        var [REDACTED-kv_secret] = await _httpContextAccessor.HttpContext.GetTokenAsync("[REDACTED-kv_secret]");
 
-        if (!string.IsNullOrEmpty(authorizationHeader))
+        if ([REDACTED-kv_secret] is not null)
         {
-            request.Headers.Add("Authorization", new List<string>() { authorizationHeader });
-        }
-
-        var token = await GetToken();
-
-        if (token != null)
-        {
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", [REDACTED-kv_secret]);
         }
 
         return await base.SendAsync(request, cancellationToken);
-    }
-
-    async Task<string> GetToken()
-    {
-        const string [REDACTED-kv_secret]";
-
-        return await _httpContextAccessor.HttpContext
-            .GetTokenAsync([REDACTED-kv_secret]);
     }
 }

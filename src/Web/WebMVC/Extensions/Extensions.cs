@@ -102,7 +102,10 @@ internal static class Extensions
             // Set the access token as a bearer token for the outgoing request
             var [REDACTED-kv_secret] = await httpContext.GetTokenAsync("[REDACTED-kv_secret]");
 
-            proxyRequest.Headers.Authorization = new("Bearer", [REDACTED-kv_secret]);
+            if ([REDACTED-kv_secret] is not null)
+            {
+                proxyRequest.Headers.Authorization = new("Bearer", [REDACTED-kv_secret]);
+            }
 
             await base.TransformRequestAsync(httpContext, proxyRequest, destinationPrefix, cancellationToken);
         }
